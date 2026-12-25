@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ma"Pisi ❤️</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#10000d,#420c32);
+  color:white;
+  font-family:cursive;
+  text-align:center;
+  padding:20px;
+}
+
+.container { width:100%; max-width:390px; }
+
+h1 { color:#ff8fbd; }
+
+p { line-height:1.8; }
+
+input {
+  padding:15px;
+  border:2px solid #ff80b5;
+  border-radius:12px;
+  background:#fff0f6;
+  color:#8e174f;
+  font-size:17px;
+  margin:20px 0;
+}
+
+button {
+  padding:13px 25px;
+  background:#ff4b9a;
+  color:white;
+  border:0;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.screen { display:none; }
+#dateScreen { display:block; }
+
+.gift {
+  font-size:110px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+.letter {
+  background:#fff0f6;
+  color:#9c205c;
+  padding:25px;
+  border-radius:22px;
+  box-shadow:0 0 30px #ff4b9a;
+}
+
+.letter h2 { color:#e62e80; }
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  animation:float 6s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes bounce {
+  50% { transform:translateY(-15px); }
+}
+
+@keyframes float {
+  to {
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ANNIVERSARY DATE -->
+<div id="dateScreen" class="screen">
+  <h1>❤️ Our Special Day ❤️</h1>
+  <p>Choose Our Anniversary Date 💗</p>
+
+  <input type="date" id="anniversary">
+
+  <br>
+  <button onclick="checkDate()">
+    Confirm Date 💌
+  </button>
+
+  <p id="error"></p>
+</div>
+
+<!-- GIFT -->
+<div id="giftScreen" class="screen">
+  <h1>For My Ma"Pisi ❤️</h1>
+  <p>I have a special gift for you...</p>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p>Tap the gift to open 💗</p>
+</div>
+
+<!-- LOVE LETTER -->
+<div id="letterScreen" class="screen">
+  <div class="letter">
+    <h2>To My Ma"Pisi 💕</h2>
+
+    <p>
+      Happy Anniversary My Love ❤️<br><br>
+
+      05 December 2026 💗<br><br>
+
+      မင်းက ကိုယ့်ဘဝရဲ့
+      အလှပဆုံးလက်ဆောင်လေးပါ။ 🥺<br><br>
+
+      မင်းနဲ့တွေ့ဆုံခွင့်ရခဲ့တာ
+      ကိုယ့်အတွက် အရမ်းကံကောင်းခြင်းပါ။<br><br>
+
+      အချိန်တွေ ဘယ်လောက်ပြောင်းပြောင်း
+      မင်းကို တန်ဖိုးထားပြီး
+      ချစ်ပေးသွားချင်တယ်။ ❤️<br><br>
+
+      ကိုယ့်ရဲ့နေ့ရက်တိုင်းမှာ
+      မင်းလေး ပျော်ရွှင်နေပါစေ။ 🌹
+    </p>
+
+    <h2>I LOVE YOU ❤️</h2>
+    <h3>Forever Yours ♡</h3>
+  </div>
+</div>
+
+</div>
+
+<script>
+function checkDate() {
+  const date = document.getElementById("anniversary").value;
+
+  if(date === "2026-12-05") {
+    document.getElementById("dateScreen").style.display="none";
+    document.getElementById("giftScreen").style.display="block";
+  } else {
+    document.getElementById("error").innerText =
+      "Please choose our special day ❤️";
+  }
+}
+
+function openGift() {
+  document.getElementById("giftScreen").style.display="none";
+  document.getElementById("letterScreen").style.display="block";
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize="25px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
